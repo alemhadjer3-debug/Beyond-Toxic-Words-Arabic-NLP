@@ -1,14 +1,24 @@
 
+# Data manipulation
 pandas
 numpy
+
+# Data visualization
 matplotlib
 seaborn
+
+# Machine learning
 scikit-learn
-nltk
-torch
+
+# Deep learning and NLP
 transformers
 datasets
 accelerate
 evaluate
+emoji
+
+# Reading Excel datasets
 openpyxl
-jupyter
+
+# NLP utilities
+nltk
