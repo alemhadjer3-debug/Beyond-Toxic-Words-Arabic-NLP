@@ -1,0 +1,7 @@
+{
+    "model": "TF-IDF + Logistic Regression",
+    "task": "Multiclass Classification",
+    "accuracy": 0.749,
+    "macro_f1": 0.7009650218322461,
+    "weighted_f1": 0.750738227550602
+}
