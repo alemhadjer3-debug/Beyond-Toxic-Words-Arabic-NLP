@@ -1,0 +1,46 @@
+{
+    "model": "MARBERT",
+    "task": "Binary Classification",
+    "selected_epoch": 3,
+    "validation_accuracy": 0.9475,
+    "validation_macro_f1": 0.9468862036914089,
+    "test_accuracy": 0.9465,
+    "test_macro_f1": 0.9459319475236705,
+    "classification_report": {
+        "Clean": {
+            "precision": 0.9346622369878184,
+            "recall": 0.9461883408071748,
+            "f1-score": 0.9403899721448468,
+            "support": 892.0
+        },
+        "Harmful": {
+            "precision": 0.9562443026435734,
+            "recall": 0.9467509025270758,
+            "f1-score": 0.9514739229024943,
+            "support": 1108.0
+        },
+        "accuracy": 0.9465,
+        "macro avg": {
+            "precision": 0.9454532698156959,
+            "recall": 0.9464696216671253,
+            "f1-score": 0.9459319475236705,
+            "support": 2000.0
+        },
+        "weighted avg": {
+            "precision": 0.9466187013611066,
+            "recall": 0.9465,
+            "f1-score": 0.9465304808645836,
+            "support": 2000.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            844,
+            48
+        ],
+        [
+            59,
+            1049
+        ]
+    ]
+}
