@@ -1,0 +1,135 @@
+{
+    "validation_samples": 2000,
+    "correct_predictions": 1697,
+    "incorrect_predictions": 303,
+    "class_analysis": [
+        {
+            "true_class": "Profanity",
+            "Total": 322,
+            "Correct": 223,
+            "Accuracy": 0.6925465838509317,
+            "Error_Rate": 0.3074534161490683
+        },
+        {
+            "true_class": "Hate",
+            "Total": 202,
+            "Correct": 140,
+            "Accuracy": 0.693069306930693,
+            "Error_Rate": 0.306930693069307
+        },
+        {
+            "true_class": "Insult",
+            "Total": 583,
+            "Correct": 484,
+            "Accuracy": 0.8301886792452831,
+            "Error_Rate": 0.16981132075471694
+        },
+        {
+            "true_class": "Clean",
+            "Total": 893,
+            "Correct": 850,
+            "Accuracy": 0.9518477043673013,
+            "Error_Rate": 0.04815229563269874
+        }
+    ],
+    "most_common_errors": [
+        {
+            "true_class": "Profanity",
+            "predicted_class": "Insult",
+            "Count": 64
+        },
+        {
+            "true_class": "Insult",
+            "predicted_class": "Profanity",
+            "Count": 51
+        },
+        {
+            "true_class": "Hate",
+            "predicted_class": "Insult",
+            "Count": 33
+        },
+        {
+            "true_class": "Profanity",
+            "predicted_class": "Clean",
+            "Count": 25
+        },
+        {
+            "true_class": "Insult",
+            "predicted_class": "Clean",
+            "Count": 24
+        },
+        {
+            "true_class": "Insult",
+            "predicted_class": "Hate",
+            "Count": 24
+        },
+        {
+            "true_class": "Clean",
+            "predicted_class": "Insult",
+            "Count": 24
+        },
+        {
+            "true_class": "Hate",
+            "predicted_class": "Clean",
+            "Count": 16
+        },
+        {
+            "true_class": "Hate",
+            "predicted_class": "Profanity",
+            "Count": 13
+        },
+        {
+            "true_class": "Clean",
+            "predicted_class": "Profanity",
+            "Count": 12
+        },
+        {
+            "true_class": "Profanity",
+            "predicted_class": "Hate",
+            "Count": 10
+        },
+        {
+            "true_class": "Clean",
+            "predicted_class": "Hate",
+            "Count": 7
+        }
+    ],
+    "dialect_analysis": [
+        {
+            "City": "Algeria",
+            "Total": 233,
+            "Correct": 190,
+            "Accuracy": 0.8154506437768241,
+            "Error_Rate": 0.18454935622317592
+        },
+        {
+            "City": "Libya",
+            "Total": 34,
+            "Correct": 27,
+            "Accuracy": 0.7941176470588235,
+            "Error_Rate": 0.20588235294117652
+        },
+        {
+            "City": "Mixed Dialect",
+            "Total": 716,
+            "Correct": 637,
+            "Accuracy": 0.8896648044692738,
+            "Error_Rate": 0.11033519553072624
+        },
+        {
+            "City": "Morocco",
+            "Total": 218,
+            "Correct": 165,
+            "Accuracy": 0.7568807339449541,
+            "Error_Rate": 0.24311926605504586
+        },
+        {
+            "City": "Tunisia",
+            "Total": 799,
+            "Correct": 678,
+            "Accuracy": 0.8485607008760951,
+            "Error_Rate": 0.15143929912390486
+        }
+    ],
+    "high_confidence_errors": 181
+}
