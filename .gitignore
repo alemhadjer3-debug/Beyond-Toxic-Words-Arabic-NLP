@@ -25,3 +25,6 @@ logs/
 wandb/
 .cache/
 
+
+# Allow the cleaned posts dataset
+!data/processed/MAGHREB_HOF_20K_with_cleaned_posts.csv
