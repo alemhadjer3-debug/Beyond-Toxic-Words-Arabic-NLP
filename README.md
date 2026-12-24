@@ -44,7 +44,7 @@ The dataset also contains geographical and dialect information, including Tunisi
 
 ### Data Access
 
-The dataset is not included in this repository.
+The dataset is not included in this repository. It is available from its Zenodo record (https://doi.org/10.5281/zenodo.20597387), which is listed under CC BY 4.0 and may be under embargo.
 
 To reproduce the experiments:
 
@@ -102,7 +102,7 @@ The preprocessing pipeline includes:
 - URL normalization.
 - HTML tag removal.
 - Removal of invisible characters.
-- Removal of Arabic tatweel and diacritics.
+- Removal of Arabic tatweel, diacritics, and periods.
 - Whitespace normalization.
 
 We preserve dialect-specific vocabulary and potentially harmful words because they are important for the classification task.
@@ -130,10 +130,11 @@ The context-aware MARBERT input follows this structure:
 The experiment compares:
 
 - Comment-only MARBERT with a maximum sequence length of 64.
+- Comment-only MARBERT with up to 64 comment tokens, padded to 192.
 - Comment-only MARBERT with a maximum sequence length of 192.
-- Context-aware MARBERT using the post and comment.
+- Context-aware MARBERT using the post and comment (up to 125 post tokens and 64 comment tokens).
 
-To reduce data leakage caused by comments sharing the same original post, we also construct a grouped train/validation/test split.
+To reduce data leakage caused by comments sharing the same original post, the context experiment uses a grouped train/validation/test split.
 
 ## Experimental Results
 
@@ -169,59 +170,38 @@ Results on the grouped test set of 1,559 samples:
 
 | Model | Accuracy | Macro F1 |
 |---|---:|---:|
-| Comment-only MARBERT (64 tokens) | 0.8409 | 0.7986 |
+| Comment-only MARBERT (64 tokens) | 0.8621 | 0.8241 |
 | Comment-only MARBERT (192 tokens) | 0.8614 | 0.8236 |
 | Context-aware MARBERT | 0.8538 | 0.8150 |
+| Comment-only MARBERT (64 tokens, padded to 192) | 0.8409 | 0.7986 |
 
-The context-aware model improves over the 64-token comment-only baseline, but does not outperform the 192-token comment-only model.
+**We found no clear evidence that adding the original post improves classification.** The three comment-only runs receive almost the same comment text, yet range from 0.7986 to 0.8241 macro F1. The context-aware result falls inside this range. Each model was trained only once, so small differences should not be treated as reliable.
 
-This indicates that the effect of additional post context is not uniformly positive and should be interpreted carefully.
-
-**Note:** The initial random-split results and grouped-split context results come from different evaluation settings. They should not be compared as if they were measured on the same test set.
+**Note:** The random-split and grouped-split results use different test sets and should not be compared directly. Because posts overlap across the random split, its scores are likely optimistic.
 
 ## Repository Structure
 
-The repository is organized as follows:
-
 ```text
 Beyond-Toxic-Words-Arabic-NLP/
-│
-├── data/
-│   ├── .gitkeep
-│   ├── processed/
-│   └── processed_grouped/
-│
-├── notebooks/
-│   ├── 01_eda.ipynb
-│   ├── 02_preprocessing.ipynb
-│   ├── 03_baseline_tfidf.ipynb
-│   ├── 04_bilstm.ipynb
-│   ├── 05_marbert.ipynb
-│   ├── 07_bilstm_improvements.ipynb
-│   ├── 09_final_model_comparison.ipynb
-│   └── 10_context_aware_marbert.ipynb
-│
+├── data/            # raw and processed data (not tracked)
+├── notebooks/       # all experiments
 ├── results/
-│   └── final_comparison/
-│
-├── models/
-│
-├── report/
-│   ├── main.tex
-│   └── references.bib
-│
+│   └── metrics/     # saved JSON results
+├── models/          # placeholders; trained weights are not tracked
+├── reports/
+│   ├── proposal/
+│   ├── final_report/
+│   └── presentation/
+├── src/
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
-
-Some directories may be generated locally when running the notebooks. Large datasets, trained model weights, and private experiment files are not necessarily tracked by Git.
 
 ## Installation
 
 ### Requirements
 
-- Python 3.10 or a compatible version.
+- Python 3.
 - Jupyter Notebook or Google Colab.
 - PyTorch.
 - TensorFlow/Keras.
@@ -263,28 +243,29 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The exact package versions should be maintained in `requirements.txt` based on the tested notebook environments.
-
-For transformer experiments, a CUDA-compatible PyTorch installation and a supported GPU are recommended. The MARBERT experiments were conducted using a Tesla T4 GPU.
+`requirements.txt` does not pin versions and does not list PyTorch or TensorFlow. Google Colab provides both; for local use, install them separately. The context MARBERT experiments were run on a Tesla T4 GPU.
 
 ## Running the Notebooks
 
-For the main experimental pipeline, execute the notebooks in the following order:
+The notebooks were written for Google Colab and read files from Google Drive. Update the project paths at the top of each notebook before running it.
 
 | Order | Notebook | Purpose |
 |---|---|---|
-| 1 | `01_eda.ipynb` | Exploratory data analysis |
-| 2 | `02_preprocessing.ipynb` | Text cleaning and dataset preparation |
-| 3 | `03_baseline_tfidf.ipynb` | TF-IDF baseline |
-| 4 | `04_bilstm.ipynb` | Original BiLSTM experiments |
-| 5 | `05_marbert.ipynb` | MARBERT experiments |
-| 6 | `07_bilstm_improvements.ipynb` | Improved BiLSTM experiments |
-| 7 | `09_final_model_comparison.ipynb` | Model comparison |
-| 8 | `10_context_aware_marbert.ipynb` | Post-comment context experiment |
+| 1 | `00_environment_setup.ipynb` | Environment setup |
+| 2 | `01_data_inspection.ipynb` | Exploratory data analysis |
+| 3 | `02_preprocessing.ipynb` | Text cleaning and random split |
+| 4 | `03_baseline_tfidf.ipynb` | TF-IDF baseline |
+| 5 | `04_bilstm.ipynb` | Original BiLSTM |
+| 6 | `05_marbert.ipynb` | MARBERT |
+| 7 | `05_marbert_class_weights.ipynb` | Class-weighted MARBERT |
+| 8 | `06_tfidf_improvements.ipynb` | Improved TF-IDF |
+| 9 | `07_bilstm_improvements.ipynb` | Improved BiLSTM |
+| 10 | `08_marbert_improvements.ipynb` | Logit adjustment |
+| 11 | `09_final_model_comparison.ipynb` | Random-split model comparison |
+| 12 | `10_context_aware_marbert_training.ipynb` | Grouped split and context model training |
+| 13 | `10_context_aware_marbert.ipynb` | Context evaluation and error analysis |
 
-Some notebooks depend on previously generated datasets, model checkpoints, or result files. Make sure the required files are available before running them.
-
-Google Colab with GPU acceleration is recommended for transformer-based experiments.
+Some notebooks depend on datasets, model checkpoints, or result files produced by earlier ones.
 
 ## Reproducibility
 
@@ -306,8 +287,9 @@ This project has several limitations:
 
 - The experiments use a 20,000-sample subset rather than the entire original dataset.
 - The dataset labels represent predefined harmful-content categories; they do not explicitly annotate sarcasm, joking intent, or whether an expression is harmless in a particular social situation.
-- Some original posts are unavailable or contain generic descriptions rather than meaningful context.
-- Context does not improve every classification category.
+- Some posts are unavailable or generic. Generic posts are treated as missing when grouping but are not replaced in the model input.
+- Each model was trained only once, so variation across random seeds is not measured.
+- The effect of context on individual classes depends on the comment-only baseline used.
 - The distinction between Insult and Profanity remains challenging.
 
 Therefore, model predictions should not be interpreted as definitive judgments about a user's intention.
