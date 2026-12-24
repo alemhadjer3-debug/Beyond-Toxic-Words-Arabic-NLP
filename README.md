@@ -234,12 +234,10 @@ Some directories may be generated locally when running the notebooks. Large data
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Beyond-Toxic-Words-Arabic-NLP.git
+git clone https://github.com/alemhadjer3-debug/Beyond-Toxic-Words-Arabic-NLP.git
 
 cd Beyond-Toxic-Words-Arabic-NLP
 ```
-
-Replace `YOUR_USERNAME` with the GitHub account that hosts the repository.
 
 ### Create a Virtual Environment
 
@@ -335,7 +333,3 @@ The models are intended for research and educational purposes, not as standalone
 ## License
 
 This repository is intended for academic and research purposes. A repository license should be added after the team agrees on the terms. The dataset retains its own original license and is not automatically covered by the repository license.
-
-## Acknowledgments
-
-We acknowledge the authors of MAGHREB-HOF and the developers of MARBERT and the open-source libraries used throughout this project.
