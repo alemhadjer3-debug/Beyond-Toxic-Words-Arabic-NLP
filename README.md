@@ -311,7 +311,3 @@ The models are intended for research and educational purposes, not as standalone
 - Abdul-Mageed, M., Elmadany, A., and Nagoudi, E. M. B. (2021). *ARBERT & MARBERT: Deep Bidirectional Transformers for Arabic*. Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics. https://aclanthology.org/2021.acl-long.551/
 
 - Bessou and Messalti (2026). *MAGHREB-HOF*. Dataset publication. https://doi.org/10.5281/zenodo.20597387
-
-## License
-
-This repository is intended for academic and research purposes. A repository license should be added after the team agrees on the terms. The dataset retains its own original license and is not automatically covered by the repository license.
